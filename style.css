@@ -1,0 +1,144 @@
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    image-rendering: pixelated;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Pixelify Sans', Courier, monospace;
+}
+
+#envelope-container {
+    text-align: center;
+    cursor: pointer;
+
+}
+
+.envelope {
+    width: 256px;
+    height: 256px;
+    animation: pulse 2s infinite;
+    cursor: pointer;
+}
+
+#letter-container {
+    display: flex;
+    flex-direction: column;
+
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+
+    animation: pulse 2s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+#letter-container.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.letter {
+    position: relative;
+    width: 256px;
+    height: 256px;
+    display: flex;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background-image: url("letter.png");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    gap: 1px;
+    padding: 50px;
+
+    transform: scale(0);
+    opacity: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.letter.open {
+    transform: none;
+    opacity: 1;
+}
+
+.cat-peek {
+    position: absolute;
+    width: 128px;
+    height: 128px;
+    background-image: url("cat-border.gif");
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    top: -88px;
+    right: 10px;
+}
+
+.cat {
+    width: 128px;
+    height: 128px;
+    transition: width 0.3s ease, height 0.3s ease;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+}
+
+.yes {
+    width: 128px;
+    height: 128px;
+    image-rendering: pixelated;
+}
+
+.no {
+    left: 0;
+    top: 0;
+    width: 128px;
+    height: 128px;
+    image-rendering: pixelated;
+    transition: left 0.3s ease, top 0.3s ease;
+}
+
+.no-wrapper {
+    width: 128px;
+    height: 128px;
+}
+
+.buttons.hidden {
+    display: none;
+}
+
+.show {
+    display: block;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
